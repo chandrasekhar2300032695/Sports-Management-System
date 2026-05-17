@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Player Events - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Event Summary</h2>
+        <p>Completed and pending events with a clean performance-focused layout.</p>
+    </div>
+    <div class="grid-stack">
+        <div class="grid-column">
+            <h3>Completed Events</h3>
+            {% for event in completed_events %}
+            <article class="info-card">
+                <p>{{ event }}<br><small>Score details available.</small></p>
+            </article>
+            {% empty %}
+            <article class="info-card"><p>No completed events found.</p></article>
+            {% endfor %}
+        </div>
+        <div class="grid-column">
+            <h3>Incomplete Events</h3>
+            {% for event in incomplete_events %}
+            <article class="info-card">
+                <p>{{ event }}</p>
+            </article>
+            {% empty %}
+            <article class="info-card"><p>No incomplete events available.</p></article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

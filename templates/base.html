@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium sports event management interface.">
+    <title>{% block title %}Sports Event Management{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-yH9IL4LkQkpiD6WO+gwljBeGZow9F3blpVzUyl3G+bKg0+gR6ckKmPAF7i6kT6GRBM8ohaqE8bPqD7y5d4jSWw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <script defer src="{% static 'js/theme.js' %}"></script>
+</head>
+<body class="page-body">
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+    <div class="page-shell">
+        {% block nav %}{% endblock %}
+
+        <main class="page-content">
+            {% if messages %}
+            <section class="message-panel" aria-live="polite">
+                {% for message in messages %}
+                    <article class="message message-{{ message.tags }}">
+                        <span class="message-icon">&#9889;</span>
+                        <div>
+                            <p class="message-title">{{ message.level_tag|capfirst }}</p>
+                            <p>{{ message }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        {% include 'components/footer.html' %}
+    </div>
+</body>
+</html>

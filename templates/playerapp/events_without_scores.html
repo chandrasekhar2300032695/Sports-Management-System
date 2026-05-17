@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Pending Events - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Pending Events</h2>
+        <p>Events without complete score entries are shown here for quick reference.</p>
+    </div>
+    <div class="card-grid">
+        {% for event in events %}
+        <article class="info-card">
+            <p>{{ event }}</p>
+        </article>
+        {% empty %}
+        <article class="info-card">
+            <p>All events are up to date.</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

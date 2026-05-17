@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Update Score - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <h2>Update Score</h2>
+        <p>Submit the latest game performance for both participants.</p>
+    </div>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <div class="field-group">
+            <label>Event</label>
+            <p class="field-description">{{ event }}</p>
+        </div>
+        <label for="player1_round1">Player 1 Round 1</label>
+        <input type="number" id="player1_round1" name="player1_round1" required>
+        <label for="player1_round2">Player 1 Round 2</label>
+        <input type="number" id="player1_round2" name="player1_round2" required>
+        <label for="player1_round3">Player 1 Round 3</label>
+        <input type="number" id="player1_round3" name="player1_round3" required>
+        <label for="player2_round1">Player 2 Round 1</label>
+        <input type="number" id="player2_round1" name="player2_round1" required>
+        <label for="player2_round2">Player 2 Round 2</label>
+        <input type="number" id="player2_round2" name="player2_round2" required>
+        <label for="player2_round3">Player 2 Round 3</label>
+        <input type="number" id="player2_round3" name="player2_round3" required>
+        <button class="btn btn-primary" type="submit">Save Scores</button>
+    </form>
+</section>
+{% endblock %}

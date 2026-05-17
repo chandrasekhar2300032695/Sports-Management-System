@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Remarks - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Remarks</h2>
+        <p>Organized commentary from your recent activities and events.</p>
+    </div>
+    <div class="card-grid">
+        {% for remark in remarks %}
+        <article class="info-card">
+            <p><strong>{{ remark.date }}</strong><br>{{ remark.remark }}</p>
+        </article>
+        {% empty %}
+        <article class="info-card"><p>No remarks to display.</p></article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

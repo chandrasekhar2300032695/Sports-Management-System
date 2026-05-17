@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Events - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Upcoming Events</h2>
+        <p>Review event entries and update scores quickly from the dashboard.</p>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event }}</td>
+                    <td><a class="btn btn-secondary" href="{% url 'update_score' event.id %}">Update Score</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">No events found yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

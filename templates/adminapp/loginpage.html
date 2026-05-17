@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="auth-panel">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Sign in</h2>
+            <p>Access the admin dashboard with your account credentials.</p>
+        </div>
+        <form action="{% url 'userloginlogic' %}" method="post" class="form-grid">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

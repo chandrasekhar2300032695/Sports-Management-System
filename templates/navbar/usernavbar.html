@@ -1,0 +1,23 @@
+{% load static %}
+<header class="site-header">
+    <a class="brand" href="{% url 'userapp:userhomepage' %}">User Dashboard</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="user-navigation">
+        <span class="fas fa-bars"></span>
+    </button>
+    <nav id="user-navigation" class="site-nav" aria-label="User navigation">
+        <ul class="nav-list">
+            <li><a href="{% url 'userapp:userhomepage' %}">Home</a></li>
+            <li><a href="{% url 'userapp:events_without_scores' %}">Upcoming Events</a></li>
+            <li><a href="{% url 'userapp:updated_scores' %}">Scores</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <span class="nav-tag">Welcome, {{ user.username }}</span>
+                <a class="nav-button" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="nav-button" href="{% url 'loginpagecall' %}">Login</a>
+                <a class="nav-button nav-button-secondary" href="{% url 'registerpagecall' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Remarks - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <h2>Add Remarks</h2>
+        <p>Capture feedback, notes, and improvement areas with a tidy remarks form.</p>
+    </div>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+        <label for="remark">Remark</label>
+        <textarea id="remark" name="remark" rows="4" placeholder="Write your remark" required></textarea>
+        <button class="btn btn-primary" type="submit">Add Remark</button>
+    </form>
+</section>
+{% endblock %}

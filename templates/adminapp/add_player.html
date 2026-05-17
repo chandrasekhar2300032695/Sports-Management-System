@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Player - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <h2>Add Player</h2>
+        <p>Register a new player into the event system with a clean profile entry.</p>
+    </div>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label for="player_id">Player ID</label>
+        <input type="text" id="player_id" name="player_id" placeholder="Player ID" required>
+        <label for="player_name">Player Name</label>
+        <input type="text" id="player_name" name="player_name" placeholder="Player Name" required>
+        <button class="btn btn-primary" type="submit">Add Player</button>
+    </form>
+</section>
+{% endblock %}

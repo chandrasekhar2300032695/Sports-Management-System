@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Players - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Player Directory</h2>
+        <p>Browse all registered players and review their profile IDs.</p>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Player ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for player in players %}
+                <tr>
+                    <td>{{ player.player_id }}</td>
+                    <td>{{ player.player_name }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">No players have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

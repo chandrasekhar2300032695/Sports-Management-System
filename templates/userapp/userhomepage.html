@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}User Home - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/usernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="hero-panel hero-panel--compact">
+    <div class="hero-copy">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Stay updated on the latest events and scores.</h1>
+        <p class="hero-text">As a user, you can explore scheduled events and review completed scorecards with reliable clarity.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'userapp:events_without_scores' %}">View Events</a>
+            <a class="btn btn-secondary" href="{% url 'userapp:updated_scores' %}">View Scores</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

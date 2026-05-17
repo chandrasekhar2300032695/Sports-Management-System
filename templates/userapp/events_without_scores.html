@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Upcoming Events - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/usernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Upcoming Events</h2>
+        <p>See the events that are ready to begin and stay ahead with scheduling details.</p>
+    </div>
+    <div class="card-grid">
+        {% for event in events %}
+        <article class="info-card">
+            <p>{{ event }}</p>
+        </article>
+        {% empty %}
+        <article class="info-card">
+            <p>No upcoming events are available at the moment.</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

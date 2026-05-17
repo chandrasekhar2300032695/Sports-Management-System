@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Player Home - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="hero-panel hero-panel--compact">
+    <div class="hero-copy">
+        <p class="eyebrow">Player dashboard</p>
+        <h1>Track your results and stay competition ready.</h1>
+        <p class="hero-text">Add remarks, update stats, and quickly access your match history from one refined interface.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'playerapp:player_stats' %}">My Stats</a>
+            <a class="btn btn-secondary" href="{% url 'playerapp:player_remarks' %}">My Remarks</a>
+        </div>
+    </div>
+    <div class="hero-cards">
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-dumbbell"></span>
+            <h3>Performance view</h3>
+            <p>Review every event with crisp score breakdowns and targets.</p>
+        </article>
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-comment-dots"></span>
+            <h3>Personal notes</h3>
+            <p>Keep coach feedback and remarks organized in one place.</p>
+        </article>
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-calendar-check"></span>
+            <h3>Event readiness</h3>
+            <p>Find upcoming matches and manage your training plan.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

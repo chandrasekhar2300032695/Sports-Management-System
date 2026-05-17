@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Event - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <h2>Create Event</h2>
+        <p>Assign players and coaches to a new event with a modern event planner layout.</p>
+    </div>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label for="player1">Player 1</label>
+        <select id="player1" name="player1" required>
+            {% for player in players %}
+                <option value="{{ player.id }}">{{ player.player_name }}</option>
+            {% endfor %}
+        </select>
+        <label for="coach1">Coach 1</label>
+        <input type="text" id="coach1" name="coach1" placeholder="First coach" required>
+        <label for="player2">Player 2</label>
+        <select id="player2" name="player2" required>
+            {% for player in players %}
+                <option value="{{ player.id }}">{{ player.player_name }}</option>
+            {% endfor %}
+        </select>
+        <label for="coach2">Coach 2</label>
+        <input type="text" id="coach2" name="coach2" placeholder="Second coach" required>
+        <button class="btn btn-primary" type="submit">Create Event</button>
+    </form>
+</section>
+{% endblock %}

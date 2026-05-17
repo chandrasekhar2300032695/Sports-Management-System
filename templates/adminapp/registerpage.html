@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="auth-panel">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Create account</h2>
+            <p>Register as a player or user and begin using the management system.</p>
+        </div>
+        <div class="panel-media">
+            <img src="{% static 'images/adminapp/register.jpg' %}" alt="Register for the sports system">
+        </div>
+        <form action="{% url 'userregisterlogic' %}" method="post" class="form-grid">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username" required>
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" placeholder="First Name" required>
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" placeholder="Last Name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <label for="password1">Confirm Password</label>
+            <input type="password" id="password1" name="password1" placeholder="Confirm Password" required>
+            <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

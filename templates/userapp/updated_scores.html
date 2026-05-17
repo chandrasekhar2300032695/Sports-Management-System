@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Scores - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/usernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="list-panel">
+    <div class="panel-header">
+        <h2>Scoreboard</h2>
+        <p>Browse updated results from all completed match entries.</p>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Player 1 R1</th>
+                    <th>Player 1 R2</th>
+                    <th>Player 1 R3</th>
+                    <th>Player 2 R1</th>
+                    <th>Player 2 R2</th>
+                    <th>Player 2 R3</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                <tr>
+                    <td>{{ score.event }}</td>
+                    <td>{{ score.player1_round1 }}</td>
+                    <td>{{ score.player1_round2 }}</td>
+                    <td>{{ score.player1_round3 }}</td>
+                    <td>{{ score.player2_round1 }}</td>
+                    <td>{{ score.player2_round2 }}</td>
+                    <td>{{ score.player2_round3 }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No scores are available yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<header class="site-header">
+    <a class="brand" href="{% url 'projecthomepage' %}">Sports Event Management</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="project-navigation">
+        <span class="fas fa-bars"></span>
+    </button>
+    <nav id="project-navigation" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+            <li><a href="{% url 'projecthomepage' %}">Home</a></li>
+            <li><a href="{% url 'player_list' %}">Players</a></li>
+            <li><a href="{% url 'event_list' %}">Events</a></li>
+            <li><a href="{% url 'add_player' %}">Add Player</a></li>
+            <li><a href="{% url 'add_event' %}">Add Event</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <span class="nav-tag">Welcome, {{ user.username }}</span>
+                <a class="nav-button" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="nav-button" href="{% url 'loginpagecall' %}">Login</a>
+                <a class="nav-button nav-button-secondary" href="{% url 'registerpagecall' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Stats - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/playernavbar.html' %}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <h2>Add Stats</h2>
+        <p>Submit your latest training or match score in seconds.</p>
+    </div>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+        <label for="score">Score</label>
+        <input type="number" id="score" name="score" placeholder="Enter score" required>
+        <button class="btn btn-primary" type="submit">Save Stats</button>
+    </form>
+</section>
+{% endblock %}

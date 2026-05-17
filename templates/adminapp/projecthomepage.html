@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home - Sports Management{% endblock %}
+{% block nav %}{% include 'navbar/projectnavbar.html' %}{% endblock %}
+{% block content %}
+<section class="hero-panel">
+    <div class="hero-copy">
+        <p class="eyebrow">Pro sports coordination</p>
+        <h1>Deliver championship-level event management</h1>
+        <p class="hero-text">Track players, manage events, update scores, and review results with a modern, responsive dashboard built for performance.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'player_list' %}">View Players</a>
+            <a class="btn btn-secondary" href="{% url 'event_list' %}">View Events</a>
+        </div>
+    </div>
+    <div class="hero-media">
+        <img src="{% static 'images/adminapp/H1.jpg' %}" alt="Event dashboard preview">
+    </div>
+    <div class="hero-cards">
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-user"></span>
+            <h3>Fast player management</h3>
+            <p>Quickly add and review player registrations with structured profiles.</p>
+        </article>
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-trophy"></span>
+            <h3>Smart event workflow</h3>
+            <p>Keep scorecards clean and event data easy to navigate on any device.</p>
+        </article>
+        <article class="mini-card">
+            <span class="mini-card-icon fas fa-chart-line"></span>
+            <h3>Performance dashboards</h3>
+            <p>See results clearly, maintain strong readability, and minimize visual clutter.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}
